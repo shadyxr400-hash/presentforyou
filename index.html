@@ -178,20 +178,13 @@
   </div>
 
   <script>
-    // Each stage has:
-    // - title: Heading shown on that page
-    // - subtitle: Intro text for that page
-    // - reward: What unlocks AFTER beating the previous stage (hidden on page 1)
-    // - clue: The question/hint to unlock the next stage
-    // - answers: SHA-256 hashes of accepted answers (lowercase, trimmed)
-    //   Current hashes for Stage 1 accept: "12/21", "1221", "12-21"
     const STAGES = [
       {
         title: "the present of all time...",
         subtitle: "6 little tasks, pretty easy in my opinion",
         reward: null,
         clue: "enter the date it all started (MM/DD).",
-        plainAnswers: ["12/21", "1221", "12-21"], // used only as fallback if local file
+        plainAnswers: ["12/21", "1221", "12-21"],
         answerHashes: [
           "c68386299d8e5f9c2463d589f2e17e3c4c4f419e939445f46798f881d18c4488",
           "6f2a6c40b61a67652c0c4a8274d9d50e0e081d46e8f264e3e37c2186e56e5c57",
@@ -208,23 +201,23 @@
       {
         title: "heyy, 2 down!",
         subtitle: "still just under halfway, though.",
-        : "for some REAL scavenging, on which map did you ace for the first time?",
+        reward: "for some REAL scavenging, on which map did you ace for the first time?",
         clue: "if i were you i'd search a certain platform in which you can save key moments...",
         plainAnswers: ["split"]
       },
       {
         title: "and then there were three... <span style='color: var(--panel); user-select: text;'>skyestinks</span>",
         subtitle: "finally made it halfway! hopefully it didn't take you under 10 minutes or i'd feel like an idiot.",
-        : "this one, however, won't be any easier for ya.",
+        reward: "this one, however, won't be any easier for ya.",
         clue: "the password is somewhere on this page. simple enough, right?",
         plainAnswers: ["skyestinks"]
       },
       {
         title: "almost doneeeeee",
         subtitle: "i'm gonna make this one as difficult as possible. what to do, what to do...?",
-        reward: "oh yeah, i have an idea! just scan this...."<img src='qr.png' style='max-width: 220px; border-radius: 8px; display: block; margin: 12px auto;'>",",
+        reward: "oh yeah, i have an idea! just scan this....<img src='qr.png' style='max-width: 220px; border-radius: 8px; display: block; margin: 12px auto;'>",
         clue: "ever heard of a 'caesar cipher?' ",
-        plainAnswers: ["CHRISTMAS2026", "christmas2026"]
+        plainAnswers: ["christmas2026"]
       },
       {
         title: "YAAYYYYYYY!!!!!!!",
