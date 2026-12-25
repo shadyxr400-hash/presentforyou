@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCHIVE // 01</title>
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --panel: #14161a;
+      --border: #2a2f38;
+      --text: #e6e8ec;
+      --muted: #8b92a0;
+      --accent: #7cf0b2;
+      --error: #ff5f6d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Courier New', Courier, monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 3px;
+      background: #22262e;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    h1 {
+      font-size: 24px;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .reward-box {
+      border-left: 2px solid var(--accent);
+      background: rgba(124, 240, 178, 0.06);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .clue-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .clue-text {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: #0d0f12;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      background: var(--accent);
+      color: #08120c;
+      border: none;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      font-size: 13px;
+      min-height: 18px;
+      color: var(--error);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .final-badge {
+      display: inline-block;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 10px;
+      font-size: 12px;
+      margin-bottom: 16px;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <span id="stage-label">LOCKED // 01 OF 06</span>
+      <span id="status-text">ACCESS REQUIRED</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="content"></div>
+  </div>
+
+  <script>
+    // Each stage has:
+    // - title: Heading shown on that page
+    // - subtitle: Intro text for that page
+    // - reward: What unlocks AFTER beating the previous stage (hidden on page 1)
+    // - clue: The question/hint to unlock the next stage
+    // - answers: SHA-256 hashes of accepted answers (lowercase, trimmed)
+    //   Current hashes for Stage 1 accept: "12/21", "1221", "12-21"
+    const STAGES = [
+      {
+        title: "ARCHIVE // FOR YOU",
+        subtitle: "I put together 6 small files. You have to unlock them one by one.",
+        reward: null,
+        clue: "Enter the date it all started (MM/DD).",
+        plainAnswers: ["12/21", "1221", "12-21"], // used only as fallback if local file
+        answerHashes: [
+          "c68386299d8e5f9c2463d589f2e17e3c4c4f419e939445f46798f881d18c4488",
+          "6f2a6c40b61a67652c0c4a8274d9d50e0e081d46e8f264e3e37c2186e56e5c57",
+          "9c7c412892623a6f4704736c89340928678a7f902e03b25a9f3d9a8d3c9b7f12"
+        ]
+      },
+      {
+        title: "FILE 02 // UNLOCKED",
+        subtitle: "Nice, you remembered.",
+        reward: "Placeholder for small thing #1 (a note, link, or inside joke).",
+        clue: "Placeholder clue for Page 2 → Page 3.",
+        plainAnswers: ["next2"]
+      },
+      {
+        title: "FILE 03 // UNLOCKED",
+        subtitle: "Keep going.",
+        reward: "Placeholder for small thing #2.",
+        clue: "Placeholder clue for Page 3 → Page 4.",
+        plainAnswers: ["next3"]
+      },
+      {
+        title: "FILE 04 // UNLOCKED",
+        subtitle: "Halfway there.",
+        reward: "Placeholder for small thing #3.",
+        clue: "Placeholder clue for Page 4 → Page 5.",
+        plainAnswers: ["next4"]
+      },
+      {
+        title: "FILE 05 // UNLOCKED",
+        subtitle: "Almost done.",
+        reward: "Placeholder for small thing #4.",
+        clue: "Placeholder clue for Page 5 → Page 6.",
+        plainAnswers: ["next5"]
+      },
+      {
+        title: "FILE 06 // FINAL",
+        subtitle: "You unlocked everything.",
+        reward: "Placeholder for the final note / main small gift.",
+        clue: null,
+        plainAnswers: []
+      }
+    ];
+
+    let currentStage = 0;
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function renderStage() {
+      const stage = STAGES[currentStage];
+      const total = STAGES.length;
+      const pct = Math.round((currentStage / (total - 1)) * 100);
+
+      document.getElementById("stage-label").textContent =
+        currentStage === 0 ? `LOCKED // 01 OF 0${total}` : `FILE 0${currentStage + 1} OF 0${total}`;
+      document.getElementById("status-text").textContent =
+        currentStage === total - 1 ? "COMPLETE" : currentStage === 0 ? "ACCESS REQUIRED" : "UNLOCKED";
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      let html = "";
+      if (currentStage === total - 1) {
+        html += `<div class="final-badge">ALL FILES UNLOCKED</div>`;
+      }
+      html += `<h1>${stage.title}</h1>`;
+      html += `<p class="subtitle">${stage.subtitle}</p>`;
+
+      if (stage.reward) {
+        html += `<div class="reward-box">${stage.reward}</div>`;
+      }
+
+      if (stage.clue) {
+        html += `
+          <div class="clue-label">CLUE</div>
+          <p class="clue-text">${stage.clue}</p>
+          <form id="answer-form" class="input-group">
+            <input type="text" id="answer-input" placeholder="Enter code..." autocomplete="off" required />
+            <button type="submit">UNLOCK</button>
+          </form>
+          <div class="feedback" id="feedback"></div>
+        `;
+      }
+
+      document.getElementById("content").innerHTML = html;
+
+      const form = document.getElementById("answer-form");
+      if (form) {
+        const input = document.getElementById("answer-input");
+        input.focus();
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const val = input.value.trim().toLowerCase();
+          const isValid = await checkAnswer(stage, val);
+          if (isValid) {
+            currentStage++;
+            renderStage();
+          } else {
+            document.getElementById("feedback").textContent = "Incorrect code. Try again.";
+            input.value = "";
+            input.focus();
+          }
+        });
+      }
+    }
+
+    async function checkAnswer(stage, val) {
+      if (stage.plainAnswers && stage.plainAnswers.includes(val)) {
+        return true;
+      }
+      if (stage.answerHashes && window.crypto && crypto.subtle) {
+        const hashed = await sha256(val);
+        return stage.answerHashes.includes(hashed);
+      }
+      return false;
+    }
+
+    renderStage();
+  </script>
+</body>
+</html>
