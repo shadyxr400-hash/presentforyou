@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>First Stop <3</title>
+  <title>Scavenger Hunt!</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Lora&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -187,10 +187,10 @@
     //   Current hashes for Stage 1 accept: "12/21", "1221", "12-21"
     const STAGES = [
       {
-        title: "ARCHIVE // FOR YOU",
+        title: "the present of all time...",
         subtitle: "6 little stops, pretty easy in my opinion",
         reward: null,
-        clue: "Enter the date it all started (MM/DD).",
+        clue: "enter the date it all started (MM/DD).",
         plainAnswers: ["12/21", "1221", "12-21"], // used only as fallback if local file
         answerHashes: [
           "c68386299d8e5f9c2463d589f2e17e3c4c4f419e939445f46798f881d18c4488",
@@ -199,8 +199,8 @@
         ]
       },
       {
-        title: "FILE 02 // UNLOCKED",
-        subtitle: "Nice, you remembered.",
+        title: "1st part done!",
+        subtitle: "i figured you'd remember, it'd suck if not",
         reward: "Placeholder for small thing #1 (a note, link, or inside joke).",
         clue: "Placeholder clue for Page 2 → Page 3.",
         plainAnswers: ["next2"]
@@ -248,9 +248,9 @@
       const pct = Math.round((currentStage / (total - 1)) * 100);
 
       document.getElementById("stage-label").textContent =
-        currentStage === 0 ? `LOCKED // 01 OF 0${total}` : `FILE 0${currentStage + 1} OF 0${total}`;
+        currentStage === 0 ? `1 of 0${total}` : `0${currentStage + 1} of 0${total}`;
       document.getElementById("status-text").textContent =
-        currentStage === total - 1 ? "COMPLETE" : currentStage === 0 ? "ACCESS REQUIRED" : "UNLOCKED";
+        currentStage === total - 1 ? "all done! hope it was fun.." : currentStage === 0 ? "moving on!";
       document.getElementById("progress-fill").style.width = `${pct}%`;
 
       let html = "";
