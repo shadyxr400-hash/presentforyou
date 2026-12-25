@@ -250,7 +250,7 @@
       document.getElementById("stage-label").textContent =
         currentStage === 0 ? `1 of 0${total}` : `0${currentStage + 1} of 0${total}`;
       document.getElementById("status-text").textContent =
-        currentStage === total - 1 ? "all done! hope it was fun.." : currentStage === 0 ? "moving on!" : "correct..";
+        currentStage === total - 1 ? "all done! hope it was fun.." : currentStage === 0 ? "" : "correct..";
       document.getElementById("progress-fill").style.width = `${pct}%`;
 
       let html = "";
